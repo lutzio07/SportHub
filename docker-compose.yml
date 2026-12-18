@@ -1,0 +1,12 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: sporthub-db
+    env_file: .env
+    ports:
+      - "3306:3306"
+    volumes:
+      - sporthub_data:/var/lib/mysql
+volumes:
+  sporthub_data:
+    name: sporthub_data
