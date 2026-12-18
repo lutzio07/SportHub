@@ -26,6 +26,12 @@ CREATE TABLE IF NOT EXISTS reservas (
     vence_en TIMESTAMP NOT NULL,
     precio DECIMAL(10,2) NOT NULL CHECK (precio >= 0),
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    activa_key TINYINT GENERATED ALWAYS AS (
+        CASE WHEN estado IN ('pendiente', 'confirmada')
+        THEN 1 ELSE NULL END 
+    ) VIRTUAL,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
-    FOREIGN KEY (cancha_id) REFERENCES canchas(id)
+    FOREIGN KEY (cancha_id) REFERENCES canchas(id),
+    UNIQUE KEY uq_reserva_activa
+    (cancha_id, fecha, hora_inicio, activa_key)
 );
