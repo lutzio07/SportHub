@@ -1,4 +1,4 @@
-from flask import Flask, Blueprint
+from flask import Flask
 
 # Importación de Blueprints
 from app.routes.health_routes import health_bp
