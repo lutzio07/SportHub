@@ -17,3 +17,17 @@ def crear_usuario(nombre, email, password_hash):
             cursor.close()
         if conn:
             conn.close()
+
+def obtener_por_email(email):
+    conn = None
+    cursor = None
+    try:
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT id, nombre, email, password_hash, rol, activo FROM usuarios WHERE usuarios.email = %s", (email,))
+        return cursor.fetchone()
+    finally:
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()
