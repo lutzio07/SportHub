@@ -18,3 +18,20 @@ def validar_registro(datos):
         errores["password"] = "La contraseña debe tener al menos 8 caracteres."
 
     return errores
+
+def validar_login(datos):
+    errores = {}
+
+    if not isinstance(datos, dict) or not datos:
+        return {"body": "Se esperaba un JSON con los datos."}
+
+    email = datos.get("email")
+    password = datos.get("password")
+
+    if not isinstance(email, str) or not email.strip():
+        errores["email"] = "El email es obligatorio."
+
+    if not isinstance(password, str) or not password:
+        errores["password"] = "La contraseña es obligatoria."
+
+    return errores
