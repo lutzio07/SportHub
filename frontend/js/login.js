@@ -1,6 +1,7 @@
 const API_URL = "http://127.0.0.1:5000";
 const formLogin = document.getElementById("form-login");
 const mensajeError = document.getElementById("mensaje-error");
+const botonEntrar = document.getElementById("boton-entrar");
 
 formLogin.addEventListener("submit", async (evento) => {
     evento.preventDefault();
@@ -8,6 +9,8 @@ formLogin.addEventListener("submit", async (evento) => {
 
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
+
+    botonEntrar.textContent = "Entrando...";
 
     try {
         const respuesta = await fetch(`${API_URL}/login`, {
@@ -25,5 +28,7 @@ formLogin.addEventListener("submit", async (evento) => {
         }
     } catch (error) {
         mensajeError.textContent = "No se pudo conectar con el servidor.";
+    } finally {
+        botonEntrar.textContent = "Entrar";
     }
 });
